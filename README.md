@@ -4,7 +4,7 @@
 
 Does weather drive demand for Montréal's 311 service? This project loads 3.3 million 311 contacts and five years of daily weather into BigQuery, models them with dbt, and answers the question in a Looker Studio dashboard.
 
-**[Open the dashboard](DASHBOARD_URL)**
+**[Open the dashboard](https://datastudio.google.com/reporting/b0d16203-b8f1-4f73-82db-8cb44be07021)** (Looker Studio, reading the dbt marts in BigQuery)
 
 ## Key findings (311 data through 19 Dec 2026)
 
@@ -15,11 +15,12 @@ Does weather drive demand for Montréal's 311 service? This project loads 3.3 mi
 | Snow day | 117 | 99.4 |
 | Rain day | 414 | 99.0 |
 | Freezing day | 227 | 99.6 |
+| Hot day (30 °C and above) | 25 | 100.5 |
 | Typical day (no flag) | | about 100 |
 
 **Individual services do react.** Same method, per activity (weekdays, months where the activity averages at least 5 contacts a day):
 
-- Snow clearing (*Opération déneigement*) runs about 47% above normal on snow days, which confirms the pipeline joins weather to requests correctly.
+- Snow clearing (*Opération déneigement*) runs about 34% above normal on snow days, which confirms the pipeline joins weather to requests correctly.
 - Several outdoor services drop on snow days: potholes (79), pavement repair (80), public-space cleaning (82), illegal dumping (85). Snow cover hiding what residents would report is a plausible reason, but the data cannot say why.
 - On hot days, recycling collection (131), sports and leisure (131) and waste collection (120) run above normal. This rests on only 25 weekday hot days (30 °C and above), which come in heat waves, so treat it as a lead, not an established effect.
 
