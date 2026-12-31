@@ -6,6 +6,10 @@ Does weather drive demand for Montréal's 311 service? This project loads 3.3 mi
 
 **[Open the dashboard](https://datastudio.google.com/reporting/b0d16203-b8f1-4f73-82db-8cb44be07021)** (Looker Studio, reading the dbt marts in BigQuery)
 
+![Dashboard page 1: does weather drive 311 demand?](docs/images/dashboard-1.png)
+
+![Dashboard page 2: which services react to the weather?](docs/images/dashboard-2.png)
+
 ## Key findings (311 data through 19 Dec 2026)
 
 **Total daily volume barely moves with the weather.** Raw averages suggest snow days are quiet (about 13% fewer weekday contacts), but that is seasonality: snow falls in the quietest months. Comparing each weekday with the weekday average of its own year and month removes most of it:
