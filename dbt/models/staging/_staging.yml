@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_311_requests
+    description: Cleaned and typed 311 contacts (service requests, complaints, comments and information requests). Address columns are not loaded.
+    columns:
+      - name: request_id
+        description: Unique ID. Empty for information requests.
+        data_tests:
+          - unique
+      - name: request_nature_fr
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Requete", "Information", "Commentaire", "Plainte"]
+      - name: created_at
+        description: When the contact was created (local date and time, no time zone in the source).
+        data_tests:
+          - not_null
+      - name: last_status
+        data_tests:
+          - accepted_values:
+              config:
+                severity: warn
+              arguments:
+                values:
+                  - "Terminée"
+                  - "Refusée"
+                  - "Prise en charge"
+                  - "Annulée"
+                  - "Transmise pour traitement"
+                  - "Acceptée"
+                  - "Supprimée"
+                  - "Réactivée"
+                  - "Urgente"
+
+  - name: stg_weather_daily
+    description: Daily Montréal weather (temperature in °C, precipitation in mm, snowfall in cm).
+    columns:
+      - name: weather_date
+        description: Calendar day (America/Toronto time zone).
+        data_tests:
+          - unique
+          - not_null

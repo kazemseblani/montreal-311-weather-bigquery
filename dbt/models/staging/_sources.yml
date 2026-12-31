@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw_311
+    description: Montréal 311 requests (CSV, 2022 to date), loaded as text by `weather311.load_311`. Ville de Montréal, CC-BY 4.0.
+    schema: raw_311
+    tables:
+      - name: requetes311
+
+  - name: weather
+    description: Daily Montréal weather from the Open-Meteo archive API, loaded by `weather311.load`. CC BY 4.0.
+    schema: weather_311
+    tables:
+      - name: weather_daily

@@ -1,0 +1,12 @@
+# No secrets here: dbt logs in through your gcloud login (application default credentials).
+# The project ID comes from the GCP_PROJECT_ID environment variable.
+montreal_311_bigquery:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: dbt_311_weather
+      location: US
+      threads: 4

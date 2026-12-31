@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: fct_daily_requests_weather
+    description: >
+      One row per calendar day with the number of 311 contacts and that day's weather.
+      Covers the first to the last 311 date. Flag thresholds come from the dbt vars
+      snow_day_min_cm, rain_day_min_mm and hot_day_min_c.
+    columns:
+      - name: calendar_date
+        description: Calendar day.
+        data_tests:
+          - unique
+          - not_null
+      - name: total_contacts
+        description: All 311 contacts created that day (requests, complaints, comments and information requests).
+        data_tests:
+          - not_null
+      - name: service_requests
+        description: Contacts of nature "Requete".
+      - name: complaints
+        description: Contacts of nature "Plainte".
+      - name: comments
+        description: Contacts of nature "Commentaire".
+      - name: information_requests
+        description: Contacts of nature "Information".
+      - name: temp_max_c
+        description: Highest temperature of the day, in °C.
+      - name: temp_min_c
+        description: Lowest temperature of the day, in °C.
+      - name: temp_mean_c
+        description: Average of the daily maximum and minimum, in °C.
+      - name: precipitation_mm
+        description: Total precipitation (rain and melted snow), in mm.
+      - name: rain_mm
+        description: Rain only, in mm.
+      - name: snowfall_cm
+        description: Snowfall, in cm.
+      - name: is_snow_day
+        description: True when snowfall is at least the snow_day_min_cm threshold.
+      - name: is_rain_day
+        description: True when rain is at least the rain_day_min_mm threshold.
+      - name: is_freezing_day
+        description: True when the daily maximum is below 0 °C.
+      - name: is_hot_day
+        description: True when the daily maximum is at least the hot_day_min_c threshold.
+      - name: temp_band
+        description: Band of the mean daily temperature in °C, numbered so it sorts correctly.
+
+  - name: fct_daily_activity_weather
+    description: >
+      One row per calendar day and per busy 311 activity (the top top_activity_count activities
+      by total contacts), zero-filled, with that day's weather. Activity names are the original French names.
+    columns:
+      - name: calendar_date
+        data_tests:
+          - not_null
+      - name: activity_name
+        data_tests:
+          - not_null
+      - name: contacts
+        description: Contacts for this activity on this day (0 when none).
+        data_tests:
+          - not_null
+
+  - name: activity_weather_effect
+    description: >
+      One row per busy 311 activity. Each weekday is compared with the activity's weekday average
+      for the same year and month (100 = typical day). Months where the activity averages fewer
+      than min_month_avg_contacts per weekday are skipped. The *_days columns give the number of
+      flagged days behind each index. Indexes are descriptive, not proof of cause.
+    columns:
+      - name: activity_name
+        description: Original French activity name.
+        data_tests:
+          - unique
+          - not_null
+      - name: contacts_in_scope
+        description: Weekday contacts in the months that were kept.
+      - name: snow_days
+        description: Number of snow days (weekdays, kept months) behind snow_day_index.
+      - name: snow_day_index
+        description: Average of contacts divided by the monthly weekday average, in percent, on snow days.
+      - name: rain_days
+        description: Number of rain days behind rain_day_index.
+      - name: rain_day_index
+        description: Same index on rain days.
+      - name: hot_days
+        description: Number of hot days behind hot_day_index.
+      - name: hot_day_index
+        description: Same index on hot days.
+
+
+  - name: weather_flag_effect
+    description: >
+      Does a weather flag change total 311 volume? Weekdays only; each day's contacts are divided by
+      the weekday average of its own year and month (100 = typical day). The month average includes
+      the flagged days, which shrinks effects slightly toward 100. Descriptive, not a causal estimate.
+    columns:
+      - name: flag
+        description: Which weather flag (Snow day, Rain day, Freezing day, Hot day).
+        data_tests:
+          - not_null
+      - name: flag_value
+        description: True for days with the flag, false for days without it.
+      - name: days
+        description: Number of weekdays in the group.
+      - name: contacts_index
+        description: Average of daily contacts divided by the monthly weekday average, in percent.
+        data_tests:
+          - not_null

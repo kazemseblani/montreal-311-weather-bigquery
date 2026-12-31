@@ -1,0 +1,24 @@
+name: weather_311
+version: "1.0.0"
+config-version: 2
+profile: montreal_311_bigquery
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  # Thresholds for the weather flags (adjust to taste, they are choices, not standards)
+  snow_day_min_cm: 1
+  rain_day_min_mm: 1
+  hot_day_min_c: 30
+  # The activity mart keeps this many of the busiest 311 activities
+  top_activity_count: 30
+  # In the activity effect table, skip months where an activity averages fewer contacts per weekday than this
+  min_month_avg_contacts: 5
+
+models:
+  weather_311:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
